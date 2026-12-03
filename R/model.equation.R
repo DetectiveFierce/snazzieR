@@ -38,7 +38,12 @@ model.equation <- function(model, latex = TRUE) {
 # Returns list(plain = NULL, latex = NULL) when there are more than
 # `max.terms` predictors.
 equation_strings <- function(model, max.terms = 10) {
-  b <- stats::coef(model)
+  equation_from_coefs(stats::coef(model), deparse1(stats::formula(model)[[2]]), max.terms)
+}
+
+# Same as equation_strings(), from a named coefficient vector and the
+# response written as text. Used for models without a formula (e.g. glmnet).
+equation_from_coefs <- function(b, response, max.terms = 10) {
   b <- b[!is.na(b)]
   has.intercept <- names(b)[1] == "(Intercept)"
   slopes <- if (has.intercept) b[-1] else b
@@ -46,7 +51,6 @@ equation_strings <- function(model, max.terms = 10) {
     return(list(plain = NULL, latex = NULL))
   }
 
-  response <- deparse1(stats::formula(model)[[2]])
   num <- function(x) formatC(x, format = "fg", digits = 4)
   sign <- function(x, first) {
     if (x < 0) {

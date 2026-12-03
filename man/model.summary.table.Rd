@@ -4,7 +4,13 @@
 \alias{model.summary.table}
 \title{Generate a Summary Table for a Linear Model}
 \usage{
-model.summary.table(model, title = "Model Summary", latex = TRUE, caption)
+model.summary.table(
+  model,
+  title = "Model Summary",
+  latex = TRUE,
+  caption,
+  max.terms = 10
+)
 }
 \arguments{
 \item{model}{A linear model object (typically the result of `lm()`).}
@@ -19,6 +25,10 @@ If `FALSE`, prints plain-text summary tables to the console.}
 
 \item{caption}{Deprecated alias for \code{title}, kept so existing code
 keeps working.}
+
+\item{max.terms}{Largest number of predictors whose fitted equation is
+written out. Models with more predictors show "too long :(" instead.
+Defaults to 10.}
 }
 \value{
 If `latex = TRUE`, returns a LaTeX-formatted `kableExtra` table object

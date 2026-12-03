@@ -1,3 +1,21 @@
+# snazzieR (development version)
+
+* New `trend.summary.table()` summarises a linear model with a time trend in
+  the layout of `model.summary.table()`. Alongside the coefficients and fit
+  statistics it reports the trend over a whole period (`per`, default 365
+  units, labelled by `per.label`) with its confidence interval and p-value.
+  For a `log()`, `log2()` or `log10()` response the trend is shown as percent
+  growth per period. With `newdata`, it adds the validation MSE, RMSE,
+  out-of-sample R-squared and mean error, computed on the original scale of a
+  log-transformed response.
+* New `glmnet.summary.table()` summarises a LASSO, ridge or elastic net fit
+  from `glmnet::glmnet()` or `glmnet::cv.glmnet()` in the layout of
+  `model.summary.table()`: the coefficients at the chosen penalty, marked kept
+  or dropped, with the penalty, number of terms kept, MSE, R-squared and (for
+  `cv.glmnet()` fits) the cross-validated error.
+* `model.summary.table()` gains `max.terms` (default 10, the previous fixed
+  limit) to write out the fitted equation of models with more predictors.
+
 # snazzieR 0.1.3
 
 ## Regression diagnostics

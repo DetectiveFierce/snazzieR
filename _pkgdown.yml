@@ -22,6 +22,8 @@ reference:
     desc: "Functions for formatting and displaying results"
     contents:
       - model.summary.table
+      - trend.summary.table
+      - glmnet.summary.table
       - ANOVA.summary.table
       - eigen.summary
       - model.equation

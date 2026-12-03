@@ -101,3 +101,9 @@ test_that("LaTeX captions are never escaped, whatever knitr does", {
   # LaTeX in a title passes through as written
   expect_match(model.summary.table(m, title = "Fit of $y$ on $x$"), "Fit of $y$ on $x$", fixed = TRUE)
 })
+
+test_that("max.terms writes out longer model equations", {
+  m <- lm(mpg ~ . + I(wt^2), data = mtcars) # 11 predictors
+  expect_match(model.summary.table(m), "too long :(", fixed = TRUE)
+  expect_match(model.summary.table(m, max.terms = 11), "\\widehat{\\text{mpg}}", fixed = TRUE)
+})

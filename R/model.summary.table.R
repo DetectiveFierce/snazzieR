@@ -14,6 +14,9 @@
 #'        keeps working.
 #' @param latex Logical; if `TRUE` (default), returns a LaTeX-formatted table using `kableExtra`.
 #'        If `FALSE`, prints plain-text summary tables to the console.
+#' @param max.terms Largest number of predictors whose fitted equation is
+#'        written out. Models with more predictors show "too long :(" instead.
+#'        Defaults to 10.
 #'
 #' @return If `latex = TRUE`, returns a LaTeX-formatted `kableExtra` table object
 #'         (of class \code{"snazzieR_table"}, which also previews nicely when a
@@ -32,7 +35,7 @@
 #' # Print a plain-text version to the console
 #' model.summary.table(model, title = "Linear Model Summary", latex = FALSE)
 #'
-model.summary.table <- function(model, title = "Model Summary", latex = TRUE, caption) {
+model.summary.table <- function(model, title = "Model Summary", latex = TRUE, caption, max.terms = 10) {
   if (!missing(caption)) title <- caption
   # Extract coefficient summary
   coef.summary <- summary(model)$coefficients
@@ -65,7 +68,7 @@ model.summary.table <- function(model, title = "Model Summary", latex = TRUE, ca
   coef.table.console <- coef.table
 
   # Create model equation (plain text for the console, LaTeX for the PDF)
-  eq <- equation_strings(model, max.terms = 10)
+  eq <- equation_strings(model, max.terms = max.terms)
   equation <- if (is.null(eq$plain)) "too long :(" else eq$plain
   latex.equation <- if (is.null(eq$latex)) "\\text{too long :(}" else eq$latex
 
