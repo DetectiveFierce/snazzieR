@@ -94,8 +94,10 @@ set_latex_caption <- function(x, caption) {
 # (e.g. predictor names), FALSE never shows them.
 # Insert LaTeX on its own line just before the tabular material of a kable
 # (after the caption and \\centering), keeping the object's attributes.
+# A scale_down table without a threeparttable is wrapped in \\resizebox, so the
+# LaTeX goes before that too; otherwise it would be shrunk with the table.
 insert_before_table <- function(x, latex) {
-  pos <- regexpr("\\\\begin\\{(threeparttable|tabular)", x)
+  pos <- regexpr("\\\\(begin\\{(threeparttable|tabular)|resizebox)", x)
   if (pos < 0) return(x)
   out <- paste0(substr(x, 1, pos - 1), latex, "\n", substring(x, pos))
   attributes(out) <- attributes(x)

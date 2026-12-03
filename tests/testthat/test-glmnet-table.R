@@ -53,6 +53,8 @@ test_that("glmnet.summary.table returns a previewable LaTeX table", {
   expect_match(tbl, "\\textbf{LASSO Fit}", fixed = TRUE)
   expect_match(tbl, "\\widehat{\\log\\left(\\text{mpg}\\right)}", fixed = TRUE)
   expect_match(tbl, "no standard errors or p-values", fixed = TRUE)
+  # The equation sits above the table, not inside its \resizebox
+  expect_lt(regexpr("\\widehat", tbl, fixed = TRUE), regexpr("\\resizebox", tbl, fixed = TRUE))
 
   withr::local_options(snazzieR.preview = "text")
   expect_output(print(tbl), "LASSO Fit")
